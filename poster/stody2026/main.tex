@@ -1,0 +1,102 @@
+% STODY, NeurIPS 2026. Compile with pdfLaTeX (twice for the QR code).
+% All coordinates in the page layout are in centimetres from the top left.
+\documentclass{article}
+\usepackage[paperwidth=61cm,paperheight=85cm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,fix-cm}
+\usepackage[scaled=1]{helvet}
+\usepackage{tikz}
+\usepackage{qrcode}
+\usepackage[hidelinks,pdfauthor={Denis Belomestny, Alexey Naumov, Artemy Rubtsov, Sergey Samsonov},pdftitle={Statistical Analysis of Inverse Entropy-Regularized Reinforcement Learning}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{142E3C}
+\definecolor{teal}{HTML}{00796F}
+\definecolor{mist}{HTML}{E9F2EE}
+\definecolor{paper}{HTML}{FDFCF7}
+\definecolor{faded}{HTML}{49646D}
+\definecolor{mint}{HTML}{AAE2D1}
+\definecolor{gold}{HTML}{F5C76B}
+\definecolor{rulecol}{HTML}{B5C7C5}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont\spaceskip=\fontdimen2\font plus \fontdimen3\font minus \fontdimen4\font\relax}
+\newcommand{\bodyfont}{\sizeat{25}{32}}
+\newcommand{\smallbody}{\sizeat{23}{30}}
+\newcommand{\sectiontitle}{\bfseries\sizeat{35}{39}}
+\newcommand{\eyebrow}{\bfseries\sizeat{17}{21}}
+\newcommand{\LS}{\mathrm{LS}}
+\newcommand{\proj}{\Pi_M}
+\newcommand{\E}{\mathbb{E}}
+% A top-aligned text block. The width is specified in centimetres.
+\newcommand{\blockat}[4]{\node[anchor=north west,text width=#3cm,inner sep=0pt,outer sep=0pt,align=left] at (#1,#2) {\raggedright #4\par};}
+\begin{document}
+\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1cm,y=-1cm]
+\fill[paper] (0,0) rectangle (61,85);
+\fill[ink] (0,0) rectangle (61,16.55);
+\fill[gold] (2.4,1.62) rectangle (2.64,2.23);
+\blockat{3.05}{1.48}{40}{\eyebrow\color{mint}STODY WORKSHOP\quad /\quad NeurIPS 2026}
+\node[anchor=north east,inner sep=0pt,text=white,font=\eyebrow] at (58.6,1.48) {SYDNEY\quad /\quad PAPER 156};
+\blockat{2.38}{3.53}{56.2}{\color{white}\bfseries\sizeat{59}{65}Statistical Analysis of Inverse\\Entropy-Regularized Reinforcement Learning}
+\blockat{2.45}{10.36}{56}{\color{white}\bfseries\sizeat{28}{35}Denis Belomestny\textsuperscript{1}\quad Alexey Naumov\textsuperscript{2}\quad Artemy Rubtsov\textsuperscript{2}\quad Sergey Samsonov\textsuperscript{2}}
+\blockat{2.46}{12.42}{56}{\color{mint}\sizeat{22}{27}\textsuperscript{1}\,University of Duisburg-Essen\qquad \textsuperscript{2}\,HSE University}
+% Canonicalization. The diagram is a two-dimensional section of the Hilbert space.
+\blockat{2.4}{18.45}{55}{\color{teal}\eyebrow THE RECONSTRUCTION TARGET}
+\blockat{2.32}{19.85}{56.4}{\color{ink}\sectiontitle Which reward explains an expert's actions?}
+\blockat{2.4}{22.33}{30}{\color{ink}\bodyfont We observe states and actions from a soft-optimal expert policy $\pi^\star$. Its compatible rewards form an affine class indexed by a state potential $f$.}
+\blockat{2.4}{26.4}{30.8}{\color{teal}\sizeat{35}{40}$\displaystyle R_f=\lambda\log\pi^\star+Mf.$}
+\blockat{2.4}{28.66}{30.4}{\color{ink}\smallbody Here $(Mf)(s,a)=f(s)-\gamma\,\E[f(S')\mid s,a]$, $\gamma$ is the discount and $\lambda$ is the entropy weight.}
+\blockat{2.4}{32.08}{30.4}{\color{ink}\bodyfont We select the compatible reward with the smallest mean square under the expert's stationary state-action law $\rho^\star$. In the diagram, it is the point closest to zero.}
+\blockat{2.4}{37.02}{30.4}{\color{ink}\sizeat{34}{39}$\displaystyle R^\star_{\LS}=(I-\proj)\,\lambda\log\pi^\star.$}
+% The line direction (6,-1.8) is perpendicular to (1.8,6).
+\fill[mist,rounded corners=12pt] (34.1,22.3) rectangle (58.6,39.18);
+\begin{scope}[shift={(34.1,22.3)}]
+\coordinate (foot) at (8.0,6.5);
+\coordinate (zero) at (9.8,12.5);
+\coordinate (logpi) at (18.0,3.5);
+\draw[teal,line width=3.5pt,line cap=round] (1.6,8.42) -- (22.9,2.03);
+\draw[faded,dash pattern=on 6pt off 6pt,line width=2pt] (zero) -- (logpi);
+\draw[ink,line width=3.1pt] (zero) -- (foot);
+\draw[ink,line width=1.7pt] (8.225,7.25) -- (8.975,7.025) -- (8.75,6.275);
+\foreach \p/\c in {foot/ink,zero/ink,logpi/teal}{\fill[\c] (\p) circle (4.5pt);}
+\node[anchor=south east,inner sep=4pt,text=ink,font=\sizeat{31}{34}] at (7.94,6.34) {$R^\star_{\LS}$};
+\node[anchor=north west,inner sep=4pt,text=ink,font=\sizeat{27}{31}] at (18.0,3.63) {$\lambda\log\pi^\star$};
+\node[anchor=north,inner sep=4pt,text=ink,font=\sizeat{24}{26}] at (zero) {$0$};
+\blockat{1.55}{1.25}{14}{\eyebrow\color{teal}COMPATIBLE REWARDS}
+\blockat{1.55}{14.45}{22}{\sizeat{20}{25}\color{faded}Geometry in $L^2(\rho^\star)$}
+\end{scope}
+% Statistical result: upper bound for the exact plug-in estimator and worst-case lower bound.
+\fill[ink] (0,41) rectangle (61,59.6);
+\blockat{2.4}{42.65}{30}{\eyebrow\color{mint}EXACT LEAST-SQUARES RECONSTRUCTION}
+\blockat{2.34}{44.08}{57}{\sectiontitle\color{white}The upper and lower rates match up to logarithmic factors}
+\blockat{2.4}{46.49}{56.0}{\color{white}\smallbody For $N$ observations from a uniformly geometrically mixing expert trajectory on $[0,1]^d$, assume finitely many actions, smooth rewards and transition densities, and $\beta$-H\"older soft $Q^\star$ with bounded action span.}
+\draw[faded,line width=1.2pt] (32.6,50.35) -- (32.6,57.95);
+\blockat{2.4}{50.5}{29}{\eyebrow\color{gold}UPPER BOUND\quad /\quad THEOREM 3}
+\blockat{2.4}{52.23}{30.1}{\color{white}\sizeat{40}{47}$\displaystyle \|\hat R-R^\star_{\LS}\|_{L^2(\rho^\star)}^2\;\leq\; C_\delta\,N^{-2\beta/(2\beta+d)}\log^c\! N$}
+\blockat{2.4}{55.81}{29.7}{\color{white}\smallbody With probability at least $1-\delta$ for sparse ReLU logits and fixed problem parameters.}
+\blockat{34.1}{50.5}{24.5}{\eyebrow\color{gold}LOWER BOUND\quad /\quad THEOREM 4}
+\blockat{34.1}{52.23}{24.5}{\color{white}\sizeat{40}{47}$\displaystyle \text{Minimax risk}\;\gtrsim\;N^{-2\beta/(2\beta+d)}$}
+\blockat{34.1}{55.81}{24.5}{\color{white}\smallbody This lower bound on expected squared error holds over a H\"older class even when transitions are action-independent.}
+% Estimation and computation
+\blockat{2.4}{61.55}{26.8}{\eyebrow\color{teal}POLICY ESTIMATION}
+\blockat{2.34}{62.98}{28}{\sectiontitle\color{ink}Fit the expert policy}
+\blockat{2.4}{65.55}{27.2}{\bodyfont\color{ink}Fit $\hat\pi$ by conditional maximum likelihood on the expert state-action pairs. A penalty can control the complexity of the policy class.}
+\blockat{2.4}{70.43}{27.3}{\bodyfont\color{ink}Let $\proj$ project onto the shaping directions $\operatorname{Ran}(M)$. Applying $I-\proj$ to $\lambda\log\hat\pi$ gives $\hat R$. Its squared error is controlled by the conditional KL loss of $\hat\pi$.}
+\draw[rulecol,line width=1.1pt] (31.0,61.5) -- (31.0,76.4);
+\blockat{32.6}{61.55}{26}{\eyebrow\color{teal}COMPUTATION FROM TRANSITIONS}
+\blockat{32.54}{62.98}{26.2}{\sectiontitle\color{ink}Approximate the projection}
+\blockat{32.6}{65.55}{26.0}{\bodyfont\color{ink}Use a Galerkin basis of size $p$ and solve the projected equations by two-timescale stochastic approximation on a second, independent expert trajectory.}
+\blockat{32.6}{71.5}{26.0}{\bodyfont\color{ink}The bound on the $L^2(\rho^\star)$ error includes Galerkin bias of order $p^{-\beta/d}$, the error from using $\hat\pi$ for centering, and the stochastic solver error.}
+% Footer
+\fill[mist] (0,78.1) rectangle (61,85);
+\blockat{2.4}{79.65}{39.6}{\eyebrow\color{teal}STODY\quad /\quad POSTER SESSION 2}
+\blockat{2.4}{81.0}{38}{\sizeat{23}{27}\color{ink}11 December 2026\quad $\cdot$\quad 14:10--14:55 Sydney time}
+\blockat{2.4}{82.62}{42.2}{\sizeat{16}{21}\color{faded}Supported by the HSE University Basic Research Program, project HSE-BR-2025-019.}
+\node[anchor=east,inner sep=0pt,text=ink,font=\bfseries\sizeat{22}{27}] at (52.2,80.82) {Read the preprint};
+\node[anchor=east,inner sep=0pt,text=faded,font=\sizeat{18}{22}] at (52.2,82.24) {\href{https://arxiv.org/abs/2512.06956}{arXiv:2512.06956}};
+\fill[white] (53.2,78.91) rectangle (58.65,84.36);
+\node[anchor=center,inner sep=0pt] at (55.925,81.635) {\qrcode[height=4.15cm]{https://arxiv.org/abs/2512.06956}};
+\end{scope}
+\end{tikzpicture}
+\end{document}
